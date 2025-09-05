@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* *{
+            border: 1px solid black;
+        } */
+        /* * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        } */
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Gilroy', sans-serif;
+        }
+
+        .container1 {
+            background-color: rgb(255, 82, 0);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            /* ✅ logo left, menu right */
+            align-items: center;
+            padding: 22px 25px 0px 155px;
+        }
+
+        .logo img {
+            width: 150px;
+        }
+
+        /* ✅ Navbar */
+        .nav-links {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 10px 140px 0px 0px;
+        }
+
+        .nav-links>a {
+            text-decoration: none;
+            color: white;
+            margin-left: 20px;
+            font-weight: bold;
+            font-size: medium;
+            display: flex;
+            align-items: center;
+            font-family: 'Gilroy', sans-serif;
+        }
+
+        @font-face {
+            font-family: 'Gilroy';
+            src: url('fonts/Gilroy-Regular.ttf') format('truetype');
+        }
+
+        .get-app {
+            border: 1px solid white;
+            border-radius: 10px;
+            padding: 18px 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .get-app svg {
+            margin-left: 6px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: #4d4d4d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .container-1-2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: 0;
+            /* remove extra margins */
+            padding: -30px 0;
+            gap: 100px;
+            margin-bottom: 10px;
+        }
+
+        .container-1-2 p {
+            margin: 0 20px;
+            color: #fff;
+            font-family: 'Gilroy', sans-serif;
+            font-size: 45px;
+            font-weight: 575;
+            letter-spacing: -0.3px;
+            line-height: 50px;
+            position: relative;
+            top: -60px;
+        }
+
+        .container-1-2 img {
+            height: 490px;
+            width: 255px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 2px 20px 15px 0;
+             margin-top: -35px;
+        }
+
+        /* ✅ Location select with icons */
+        .location-box {
+            width: 280px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .location-box i {
+            position: absolute;
+            left: 15px;
+            color: rgb(255, 82, 0);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .location-box select {
+            width: 200%;
+            outline: none;
+            font-size: 16px;
+            padding: 20px 40px;
+            border: 1.5px solid rgba(244, 246, 249, 0.15);
+            border-radius: 16px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: #fff;
+        }
+
+        .dropdown-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            transition: transform 0.25s ease;
+        }
+
+        /* ✅ Rotate arrow when select is focused */
+        /* .location-box:focus-within .dropdown-icon {
+            transform: translateY(-50%) rotate(180deg);
+        } */
+
+        /* ✅ Search Box */
+        .search-box {
+            width: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            color: rgba(2, 6, 12, 0.6);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 20px 20px 20px 40px;
+            /* left padding for icon */
+            font-size: 16px;
+            border: 1.5px solid rgba(2, 6, 12, .15);
+            border-radius: 16px;
+            outline: none;
+            background: #fff;
+        }
+
+        /* .location-box select,
+        .search-box input {
+            font-family: Gilroy, sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 22px;
+            letter-spacing: -0.45px;
+            color: rgba(2, 6, 12, 0.45);
+            width: 100%;
+            display: -webkit-box;
+            overflow-wrap: break-word;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            text-align: left;
+            margin: 0;
+            /* reset browser default margin */
+        /* padding: 16px 16px;
+        } */
+
+        .banner-section {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-top: -175px;
+            padding: -72px 0 100px;
+        }
+
+        .banner-section img {
+            max-width: 400px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .food-options {
+            background: #fff;
+            padding: 5% 0%;
+            /* margin: 0 auto; */
+            font-family: Gilroy, sans-serif;
+            position: relative;
+            /* border-radius: 20px 20px 0 0; */
+            max-width: 1200px;
+            /* same width for heading + grid */
+            margin: 0 auto;
+            /* center whole block */
+            padding: 20px 40px;
+        }
+
+        .food-header {
+            font-size: 20px;
+            font-weight: 100;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 100px 0px 0px 147px;
+
+        }
+
+        .food-header h2 {
+            padding: 5px;
+        }
+
+
+
+        .food-options h2 {
+            margin: 0;
+            font-size: 24px;
+            /* margin-bottom: 25px; */
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .scroll-buttons {
+            padding: 20px 150px 20px 0px;
+        }
+
+        .scroll-btn {
+            background: #e0e0e0;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+
+        }
+
+        .scroll-buttons button:focus {
+            outline: 2px solid #aaa;
+        }
+
+        .scroll-buttons i {
+            font-size: 14px;
+        }
+
+        .scroll-btn:hover {
+            background: #ccc;
+        }
+
+        /* Horizontal scroller */
+        .food-scroll-container {
+            position: relative;
+            max-width: 80%;
+            /* NO MORE CHANGES */
+            margin: 0 auto;
+        }
+
+        .food-items {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            gap: 5px;
+            padding: 20px 0;
+            /* NO MORE CHANGES */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .food-items::-webkit-scrollbar {
+            display: none;
+        }
+
+        .food-items img {
+            width: 180px;
+            /* NO MORE CHANGES */
+            height: 180px;
+            object-fit: contain;
+            border-radius: 10px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            background: #fff;
+            display: block;
+            transition: transform 0.2s;
+        }
+
+        /* .scroll-btn.left {
+            left: -15px;
+        }
+
+        .scroll-btn.right {
+            right: -15px;
+        } */
+
+        .instamart-section {
+            margin-top: 78px;
+            /* margin: 50px auto;
+            max-width: 1400px; */
+            /* padding: 20px; */
+        }
+
+        /* align-items: center;
+            margin-bottom: 20px;
+        } */
+
+        .instamart-header h2 {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .instamart-header.scroll-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .instamart-header .scroll-buttons a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e2e2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: black;
+            text-decoration: none;
+        }
+
+        .instamart-header .scroll-buttons a:hover {
+            background: #ccc;
+        }
+
+        .instamart-list {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            /* NO MORE CHANGES */
+            scrollbar-width: none;
+        }
+
+        .instamart-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .instamart-list figure {
+            flex: 0 0 auto;
+            text-align: center;
+            width: 200px;
+            margin: 0;
+        }
+
+        .instamart-list img {
+            width: 175px;
+            height: 180px;
+            /* NO MORE CHANGES */
+            object-fit: contain;
+            border-radius: 10px;
+            /* flex: 0 0 auto; */
+        }
+
+        .instamart-list figcaption {
+            margin-top: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #414040;
+        }
+
+        .swiggy-app {
+            display: flex;
+            justify-content: center;
+            /* NO MORE CHANGES IN THIS SESSION */
+            margin: 40px 0;
+        }
+
+        .swiggy-app img {
+            width: 100%;
+            /* NO MORE CHANGES IN THIS SESSION */
+            height: auto;
+        }
+
+        .city-section {
+            margin: 72px auto;
+            max-width: 1000px;
+        }
+
+        .city-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .city-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .city-grid a {
+            text-decoration: none;
+            padding: 20px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 100;
+            color: #333;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* .city-grid a:hover {
+         border-color: #fc8019;
+         color: #fc8019;
+         } */
+        .show-more {
+            color: #fc8019;
+            font-size: large;
+            font-weight: 30px;
+            border: 1px solid #fc8019;
+        }
+
+        .last {
+            background-color: rgb(240, 240, 245);
+            display: grid;
+            padding: 0px 20% 48px 15%;
+            display: flex;
+            /* put .one and .two side by side */
+            align-items: flex-start;
+            /* align items at the top */
+            gap: 40px;
+            /* space between .one and .two */
+
+
+        }
+
+        .last a {
+            text-decoration: none;
+            color: rgba(2, 6, 12, 0.6);
+        }
+
+        .one {
+            display: flex;
+            flex-direction: column;
+            /* stack img and p vertically */
+            align-items: flex-start;
+            margin-top: 5%;
+
+        }
+
+        .two {
+            display: flex;
+            flex-direction: column;
+            /* stack links vertically */
+            gap: 25px;
+            /* spacing between links */
+            margin-top: 5%;
+
+        }
+
+        .three {
+            margin-top: 5%;
+            gap: 25px;
+
+        }
+
+        .three1 {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 100px;
+            gap: 25px;
+        }
+
+        .three2 {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+
+        }
+
+        .four {
+            display: flex;
+            flex-direction: column;
+            margin-top: 5%;
+            gap: 25px;
+        }
+
+        .five {
+            margin-top: 5%;
+        }
+
+        .five1 {
+            display: flex;
+            flex-direction: column;
+
+            gap: 25px;
+        }
+
+        .five2 {
+            margin-top: 50px;
+        }
+
+        .last span {
+            color: rgba(2, 6, 12, 0.92);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+        .five2 p {
+            color: rgba(2, 6, 12, 0.92);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+        .five2 a {
+            color: rgba(2, 6, 12, 0.92);
+
+
+            margin-right: 10px;
+        }
+
+        .google-images img {
+             display: inline-block;
+             width: 30%;
+             height: 30%;
+             margin-right: 30px;
+             border-radius:5%;
+        }
+        .google-images{
+            padding:0;
+        }
+        .scroll-controls .scroll-btn2{
+            margin-right: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container1">
+        <!-- ✅ NAVBAR -->
+        <nav class="nav-bar">
+            <!-- Left logo-->
+            <div class="logo">
+                <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png"
+                    alt="Swiggy Logo" />
+            </div>
+
+            <!--Right menu-->
+            <div class="nav-links">
+                <a href="">Swiggy Corporate</a>
+                <a href="">Partner with us</a>
+                <a href="" class="get-app">
+                    Get the App
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+                    </svg>
+                </a>
+                <a href="" class="icon"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </nav>
+
+        <!-- ✅ HERO SECTION -->
+        <div class="container-1-2">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Veggies_new.png"
+                alt="Veggies" />
+            <div>
+                <p>Order food & groceries. Discover <br> best restaurants. Swiggy it!</p>
+
+                <!-- ✅ SEARCH BAR -->
+                <div class="search-container">
+                    <div class="location-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <select>
+                            <option selected disabled>Enter your delivery location</option>
+                            <option value="hyd">Hyderabad</option>
+                            <option value="bang">Bangalore</option>
+                            <option value="vij">Vijayawada</option>
+                            <option value="mum">Mumbai</option>
+                            <option value="del">Delhi</option>
+                            <option value="che">Chennai</option>
+                        </select>
+                        <span class="dropdown-icon">
+                            <svg width="20" height="21" viewBox="0 0 20 21" fill="none">
+                                aria-label="rating-down-down-icon" aria-hidden="false">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M1.372 6.15a1.1 1.1 0 0 0-.117 1.552l7.184 8.355.03.035c.149.173.327.381.504.536.212.186.564.427 1.058.427s.847-.24 1.059-.427c.177-.155.355-.363.504-.536l.03-.035 7.12-8.282a1.1 1.1 0 0 0-1.668-1.434l-7.045 8.194-7.108-8.267a1.1 1.1 0 0 0-1.55-.117"
+                                    fill="rgba(2, 6, 12, 0.92)" fill-opacity="0.92"></path>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search for restaurant, item or more">
+                    </div>
+                </div>
+            </div>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
+                alt="Sushi" />
+        </div>
+
+        <div class="banner-section">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/ec86a309-9b06-48e2-9adc-35753f06bc0a_Food3BU.png"
+                alt="" />
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b5c57bbf-df54-4dad-95d1-62e3a7a8424d_IM3BU.png"
+                alt="" />
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b6d9b7ab-91c7-4f72-9bf2-fcd4ceec3537_DO3BU.png"
+                alt="" />
+        </div>
+    </div>
+
+
+    <!-- ✅ FOOD OPTIONS SCROLLER -->
+
+    <div class="food-header">
+        <h2>Order our best food options</h2>
+        <div class="scroll-controls">
+            <button class="scroll-btn"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="scroll-btn"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+    <div class="food-scroll-container">
+        <div class="food-items" id="foodScroll">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Biryani.png"
+                alt="Biryani">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Idli.png"
+                alt="Idli">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pizza.png"
+                alt="Pizza">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Shawarma.png"
+                alt="Shawarma">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Dosa.png"
+                alt="Dosa">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Burger.png"
+                alt="Burger">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Ice%20Cream.png"
+                alt="Ice Cream">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Shake.png"
+                alt="Shake">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Cake.png"
+                alt="Cake">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Rolls.png"
+                alt="Rolls">
+
+            <!-- Row 2 -->
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Noodles.png"
+                alt="Noodels">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Kebab.png"
+                alt="Kabab">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Chinese.png"
+                alt="Chinese">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/North%20Indian.png"
+                alt="North Indian">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pasta.png"
+                alt="Pasta">
+            <img src="	https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pastry.png"
+                alt="Pastry">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Momo.png"
+                alt="Momo">
+            <img src="	https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Coffee.png"
+                alt="Coffe">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Lassi.png"
+                alt="Lassi">
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Gulab%20Jamun.png"
+                alt="Gulab Jamun">
+        </div>
+    </div>
+
+
+    <div class="instamart">
+        <div class="food-header">
+            <h2>Shop groceries on Instamart</h2>
+            <div class="scroll-controls">
+                <button class="scroll-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                <button class="scroll-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="instamart-list">
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/43e3c412-4ca9-4894-82ba-24b69da80aa6_06c0d2a9-804c-4bf1-8725-7ebd234e144a"
+                alt="Fresh Vegetables">
+            <figcaption>Fresh<br>Vegetables</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/a1493d81-f21e-415f-9875-f78383590fc2_9f3f0f68-4fbe-40f6-8f5d-5472a03469bd"
+                alt="Fresh Fruits">
+            <figcaption>Fresh Fruits</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/6dea6676-ce07-45e6-b60c-a099c01c5462_6d33297a-5828-48ff-aa2a-c052ae97669e"
+                alt="Dairy, Bread and eggs">
+            <figcaption>Dairy, Bread<br>and Eggs</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/097900ca-5d2d-4bb0-8e54-aede1e58dfd8_eab3796c-ac17-48fd-bfc7-6356c6f89783"
+                alt="Rice atta and dal">
+            <figcaption>Rice, Atta and<br>Dals</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/64714677-e6b6-41c1-b533-6644d43e55f7_76ef86af-0483-41a5-8387-37901bf4ca6a"
+                alt="masala and dry fruits">
+            <figcaption>Masalas and<br>Dry Fruits</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/8e48ee13-3b51-49ea-b765-5cf3e7a97c04_695caa8a-c2f6-4a1a-9672-53213fea21aa"
+                alt="oils and ghee">
+            <figcaption>Oils and Ghee</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/73e018a7-d342-475e-aaca-ec5cd3d0c59f_228ff3d4-ff21-44db-9768-7a369c65ce6a"
+                alt="Munchies">
+            <figcaption>Munchies</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/83a9b71b-1db7-4cbe-a9f7-ead650d26326_3afbe8c8-f5c8-4dd7-8357-f5711f80646b"
+                alt="Sweet Tooth">
+            <figcaption>Sweet Tooth</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/37d399b1-52d2-47ef-bdd8-8951e51819fc_0361a93d-e864-49be-a57d-46c958eb7b56"
+                alt="cold drinks and juices">
+            <figcaption>Cold Drinks and<br>Juices</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/76a7104c-0f11-4182-aa51-0d48efc2be7f_aae098f9-aaff-4504-a222-bf13595d58cd"
+                alt="Biscuits and cakes">
+            <figcaption>Biscuits and<br>Cakes</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/1a08f110-17b6-4785-92d4-404825b75f2d_869c1986-d9c1-4d46-b1c3-10c79a052a59"
+                alt="instant and frozen food">
+            <figcaption>Instant and<br>Frozen Food</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/25be4b2d-a9de-495e-a9a4-9a6d6a3d13c0_5f571281-eef0-4820-9982-d8bdd9af91c6"
+                alt="Meat and seafood">
+            <figcaption>Meat and<br>Seafood</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/012beae1-c31a-4360-9b32-173080b64652_aa07a04e-5f2e-4c00-86f6-297344906f01"
+                alt="Cereals and breakfast">
+            <figcaption>Cereals and<br>Breakfast</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/e2f96940-2657-4a4b-a5e1-0c3413ba25cb_8b977351-a415-442a-bb9c-320e1642f740"
+                alt="sauces and spreads">
+            <figcaption>Sauces and<br>Spreads</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/5fc3d15a-26b0-41e0-93ab-39ada0f553c2_82e0ff9f-558c-45dd-af3e-fdc16d0aa471"
+                alt="Tea, coffee and more">
+            <figcaption>Tea, Coffee and<br>More</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/73a47bc4-c684-447f-9908-22da3ecd3ba2_c9948a61-3dca-4e29-82b4-31178d38746b"
+                alt="Cleaning essentials">
+            <figcaption>Cleaning<br>Essentials</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/fc74f557-a203-4dba-8955-82d6c608e91e_7d2481f0-8614-400c-b25c-554a655c14c7"
+                alt="Pharma and hygiene">
+            <figcaption>Pharma and<br>Hygiene</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/4342c814-6ff9-4bbe-a360-95200ad602a0_1905dc17-a04d-4a9e-9a4e-adde9b27f321"
+                alt="bath body and hair">
+            <figcaption>Bath Body and<br>Hair</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/3/25/1eae2df9-95a5-40e5-a2c0-92bb4893637a_5e1e6c72-dde5-4a12-8bdf-c7cbc4b0644b"
+                alt="paan corner">
+            <figcaption>Paan Corner</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/657a922d-067a-4e0b-b967-b3e0c7906fa9_485311db-2f22-4193-a05d-963f18a89150"
+                alt="home and kitchen">
+            <figcaption>Home and<br>Kitchen</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/52a66c89-6516-489f-96ac-b15286900648_ebbfd2d1-9b36-4ce3-b08c-7378f1ca6d7d"
+                alt="office and Electricals">
+            <figcaption>Office and<br>Electricals</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/cbbab04b-845a-44bd-aa63-329276af1714_c6c9dc53-ae50-475a-89d8-b03824c4a98a"
+                alt="Baby Care">
+            <figcaption>Body Care</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/705173ff-7cd9-4d7e-9e5b-3886d81411b9_bb324827-9556-48e4-b8f6-280706478fe2"
+                alt="pet supplies">
+            <figcaption>Pet Supplies</figcaption>
+        </figure>
+        <figure>
+            <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/e160e4c4-2114-4e3d-97ff-3922125a3b2e_224bcfa1-77e3-47e5-aea5-1ab060585b4b"
+                alt="Beauty and Grooming">
+            <figcaption>Beauty and<br>Grooming</figcaption>
+        </figure>
+    </div>
+    </div>
+    </div>
+
+
+    <div class="dine-out">
+        <div class="food-header">
+            <h2>Discover best restaurants on Dineout</h2>
+            <div class="scroll-controls">
+                <button class="scroll-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                <button class="scroll-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+        </div>
+        <div class="google-images">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.yAWkMonYanOJ0XZQsuJEKwHaE8?pid=Api&P=0&h=180"
+                alt="Restaurant-1">
+            <img src="https://static.vecteezy.com/system/resources/previews/033/941/233/non_2x/a-plate-of-spaghetti-with-meat-and-vegetables-ai-generated-free-photo.jpg"
+                alt="Restaurant-2">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.c8znjNrKXsqu6mhQO1Ux6gHaE7?pid=Api&P=0&h=180"
+                alt="Restaurant-3">
+        </div>
+
+
+    </div>
+
+    <div class="swiggy-app">
+        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/m/seo/App_download_banner.png"
+            alt="APP Download image">
+    </div>
+
+    <div class="city-section">
+        <h2>Cities with food delivery</h2>
+        <div class="city-grid">
+            <a href="#">Order food online in Bangalore</a>
+            <a href="#">Order food online in Gurgaon</a>
+            <a href="#">Order food online in Hyderabad</a>
+            <a href="#">Order food online in Delhi</a>
+            <a href="#">Order food online in Mumbai</a>
+            <a href="#">Order food online in Pune</a>
+            <a href="#">Order food online in Kolkata</a>
+            <a href="#">Order food online in Chennai</a>
+            <a href="#">Order food online in Ahmedabad</a>
+            <a href="#">Order food online in Chandigarh</a>
+            <a href="#">Order food online in Jaipur</a>
+            <a href="#" class="show-more">Show More ▼</a>
+        </div>
+    </div>
+
+    <div class="city-section">
+        <h2>Cities with grocery delivery</h2>
+        <div class="city-grid">
+            <a href="#">Order grocery delivery in Bangalore</a>
+            <a href="#">Order grocery delivery in Gurgaon</a>
+            <a href="#">Order grocery delivery in Hyderabad</a>
+            <a href="#">Order grocery delivery in Delhi</a>
+            <a href="#">Order grocery delivery in Mumbai</a>
+            <a href="#">Order grocery delivery in Pune</a>
+            <a href="#">Order grocery delivery in Kolkata</a>
+            <a href="#">Order grocery delivery in Chennai</a>
+            <a href="#">Order grocery delivery in Ahmedabad</a>
+            <a href="#">Order grocery delivery in Chandigarh</a>
+            <a href="#">Order grocery delivery in Jaipur</a>
+            <a href="#" class="show-more">Show More ▼</a>
+        </div>
+    </div>
+    <div class="last">
+        <div class="one">
+            <img src="https://media-assets.swiggy.com/portal/testing/seo-home/Group.svg" alt="">
+            <p>© 2025 Swiggy Limitedx</p>
+        </div>
+        <div class="two">
+            <a href=""><span>Company</span></a>
+            <a href="">About us</a>
+            <a href="">Swiggy Coperate</a>
+            <a href="">Careers</a>
+            <a href="">Team</a>
+            <a href="">Swiggy One</a>
+            <a href="">Swiggy Instamart</a>
+            <a href="">Swiggy Dineout</a>
+            <a href="">Minis</a>
+            <a href="">Pyng</a>
+        </div>
+        <div class="three">
+            <div class="three1">
+                <a href=""><span>Contact us</span></a>
+                <a href="">Help & Suport</a>
+                <a href="">Partner with us</a>
+                <a href="">Ride with us</a>
+            </div>
+            <div class="three2">
+                <a href=""><span>Legal</span></a>
+                <a href="">Terms & Conditions</a>
+                <a href="">Cookie Policy</a>
+                <a href="">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="four">
+            <a href=""><span>Available in:</span></a>
+            <a href="">Bangalore</a>
+            <a href="">Gurgaon</a>
+            <a href="">Hyderabad</a>
+            <a href="">Delhi</a>
+            <a href="">Mumbai</a>
+            <a href="">Pune</a>
+            <a href="">685cities</a>
+        </div>
+        <div class="five">
+            <div class="five1">
+                <a href=""><span>Life at Swiggy</span></a>
+                <a href="">Explore with Swiggy</a>
+                <a href="">Swiggy News</a>
+                <a href="">Snackables</a>
+                <div class="five2">
+                    <p>Social Links</p>
+                    <a href=""><i class="fa-brands fa-linkedin"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                    <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href=""><i class="fa-brands fa-pinterest"></i></a>
+                    <a href=""><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>
